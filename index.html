@@ -79,6 +79,28 @@ select.topbtn{background:var(--ink2);padding:5px 8px}
 .chip{font-size:.68rem;padding:5px 10px;border:1px solid var(--edge);border-radius:20px;color:var(--txt-dim)}
 .chip:hover{border-color:var(--gold-dim);color:var(--parch)}
 .chip.on{background:var(--blood);border-color:var(--blood);color:#fff}
+.chip.f.on{background:var(--gold);border-color:var(--gold);color:#1a1510}
+.chip:focus-visible,.sq:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.viewbar{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:.74rem;padding:3px 9px;border:1px solid var(--gold-dim);border-radius:20px;color:var(--parch);background:rgba(201,162,75,.10)}
+.pill:hover{border-color:var(--blood-bright)}
+.pill i{font-style:normal;color:var(--gold-dim);margin-left:5px}
+.lnk{font-size:.78rem;color:var(--txt-dim);text-decoration:underline;text-underline-offset:2px;padding:3px 4px}
+.lnk:hover{color:var(--parch)}
+.fpanel{position:absolute;left:16px;right:16px;top:calc(100% + 2px);max-height:min(74vh,680px);overflow-y:auto;background:var(--panel);border:1px solid var(--edge2);border-radius:6px;box-shadow:var(--shadow);padding:14px 16px 16px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px 26px}
+.fpanel[hidden]{display:none}
+.fp-h{font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-dim);margin:10px 0 6px}
+.fp-h:first-child{margin-top:0}
+.fp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fp-foot{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;border-top:1px dotted var(--edge);padding-top:10px;margin-top:4px}
+.sqgrid{display:grid;grid-template-columns:auto auto repeat(3,minmax(0,1fr));gap:6px 10px;align-items:center}
+.sqset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.sq{height:28px;min-width:26px;padding:0 6px;font-size:.78rem;border:1px solid var(--edge);border-radius:var(--rad);color:var(--txt-dim);background:var(--ink2);white-space:nowrap}
+.sq:hover{border-color:var(--gold-dim);color:var(--parch)}
+.sq.on{background:var(--gold);border-color:var(--gold);color:#1a1510;font-weight:600}
+.sq.head{font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.06em;background:none;color:var(--parch-dim)}
+.sq.head.on{color:var(--gold);border-color:var(--gold-dim);background:rgba(201,162,75,.10)}
+.fpanel select{width:100%;padding:7px 8px;background:var(--ink2);border:1px solid var(--edge);border-radius:var(--rad);color:var(--txt);font-size:.9rem}
 .count{font-size:.75rem;color:var(--txt-faint);font-style:italic;margin-left:auto}
 
 .layout{display:flex;align-items:flex-start}
@@ -89,22 +111,40 @@ select.topbtn{background:var(--ink2);padding:5px 8px}
 .grp-head h2{font-size:1.2rem;color:var(--gold);font-weight:600}
 .grp-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
 .grp-head .gcount{font-size:.7rem;color:var(--txt-faint);font-style:italic}
-.subgrp{margin-top:13px}
-.subgrp-head{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--parch-dim);margin:0 0 8px;padding-bottom:4px;border-bottom:1px dashed var(--edge)}
+.subgrp{margin-top:13px;position:relative}
+.sec-h{display:flex;align-items:center;gap:7px;margin:0 0 8px;padding-bottom:4px;border-bottom:1px dashed var(--edge)}
+.sec-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;text-align:left;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--parch-dim);padding:3px 0}
+.sec-t:hover{color:var(--gold)}
+.sec-t .car{display:inline-block;width:10px;color:var(--gold-dim);transition:transform .15s}
+.subgrp.shut .car{transform:rotate(-90deg)}
+.sec-t .sc{font-family:'EB Garamond',serif;font-style:italic;letter-spacing:0;text-transform:none;color:var(--txt-faint);font-size:.8rem}
+.sec-b{min-width:24px;height:24px;border:1px solid transparent;border-radius:var(--rad);color:var(--txt-faint);font-size:.8rem;line-height:1}
+.sec-b:hover:not(:disabled),.sec-b:focus-visible{color:var(--parch);border-color:var(--edge2)}
+.sec-b:disabled{opacity:.25;cursor:default}
+.sec-b.grip{cursor:grab;letter-spacing:-2px}
+.subgrp.shut .cards,.main.dragging .cards{display:none}
+.main.dragging .subgrp{margin-top:5px}
+.main.dragging .subgrp .sec-h{margin:0}
+.subgrp.drag{opacity:.4}
+.subgrp.over-a::before,.subgrp.over-b::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--gold)}
+.subgrp.over-a::before{top:-4px}.subgrp.over-b::after{bottom:-4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--edge);border-radius:var(--rad);padding:11px 13px 12px;cursor:pointer;position:relative;overflow:hidden;transition:border-color .18s,transform .12s,box-shadow .18s;text-align:left;width:100%}
 .card:hover{border-color:var(--gold-dim);transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .card.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold-dim),0 8px 22px rgba(0,0,0,.4)}
-.card.dead{filter:grayscale(.55) brightness(.82)}
+.card.dead{filter:grayscale(.85) brightness(.7)}
+.card.dead:hover,.card.dead.sel{filter:grayscale(.7) brightness(.85)}
+.rep.off .rep-fill{opacity:.55;filter:grayscale(.7)}
+.rep.off .rep-dot{background:var(--neutral);box-shadow:0 0 0 1px var(--edge2)}
+.grp.dead-grp{margin-top:36px}
+.grp.dead-grp .grp-head h2{color:var(--txt-dim)}
 .card.dead::after{content:"DECEASED";position:absolute;top:10px;right:-28px;transform:rotate(38deg);background:var(--blood);color:#fff;font-family:'Cinzel',serif;font-size:.48rem;letter-spacing:.14em;padding:2px 30px}
 .card .nm{font-family:'Cinzel',serif;font-size:.96rem;color:var(--parch);font-weight:600;line-height:1.15;padding-right:14px}
 .card .role{font-size:.82rem;color:var(--txt-dim);margin-top:2px;font-style:italic}
 .yr{font-style:normal;font-family:'Cinzel',serif;font-size:.8em;letter-spacing:.06em;color:var(--gold);opacity:.85;cursor:help}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,transparent);transition:background .3s}
 .card:hover .nm{color:var(--gold)}
-.subgrp-head{display:flex;justify-content:space-between;align-items:baseline}
-.subgrp-head .sc{font-family:'EB Garamond',serif;font-style:italic;letter-spacing:0;text-transform:none;color:var(--txt-faint);font-size:.78rem}
 .rep-tick{position:absolute;top:1px;bottom:1px;width:1px;background:rgba(255,255,255,.07);z-index:1}
 .rep-val{cursor:help}
 .detail-row .v.unknown{color:var(--txt-faint);font-style:italic}
@@ -118,6 +158,16 @@ select.topbtn{background:var(--ink2);padding:5px 8px}
 .card-head .nm{padding-right:0;min-width:0}
 .card .badges{display:flex;gap:4px;flex-shrink:0;margin-top:1px}
 .card .dmn,.card .mynote{font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;line-height:1;padding:3px 6px;border-radius:3px;border:1px solid var(--edge2);color:var(--gold-dim);background:rgba(0,0,0,.18);white-space:nowrap}
+.card .pactb{font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;line-height:1;padding:3px 6px;border-radius:3px;border:1px solid var(--blood);color:#f0c9b8;background:rgba(158,43,43,.28);white-space:nowrap}
+.pactnote{margin-top:14px;padding:10px 12px;border:1px solid var(--blood);border-left:3px solid var(--blood-bright);border-radius:var(--rad);background:rgba(158,43,43,.10)}
+.pactnote .pubnote-h{color:#e39a8c}
+.pl-id{min-width:0}
+.pact-chk{display:flex;align-items:center;gap:5px;font-size:.72rem;color:var(--txt-faint);cursor:pointer;margin-top:1px}
+.pact-chk input{accent-color:var(--blood-bright);margin:0}
+.pact-chk.on{color:#e39a8c}
+.pact-in{flex-basis:100%;width:100%;min-height:58px;resize:vertical;padding:7px 9px;background:var(--ink);border:1px solid var(--blood);border-radius:var(--rad);color:var(--txt);font-size:.9rem;line-height:1.4}
+.pact-in:focus{outline:none;border-color:var(--blood-bright)}
+.pl-fixed{font-family:'Cinzel',serif;font-weight:600;font-size:.86rem;color:var(--txt-faint);padding-right:8px}
 .card .mynote{color:var(--gold);border-color:rgba(201,162,75,.35)}
 .rep{margin-top:9px}
 .rep-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
@@ -159,7 +209,7 @@ aside.side.open{width:370px;border-left-color:var(--edge);background:linear-grad
 .pl-gbtns .mini-btn:disabled{opacity:.45}
 .agrp{display:inline-flex;align-items:center;gap:4px;margin-left:8px}
 .acct-row .agrp input{width:130px}
-.pl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted var(--edge)}
+.pl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted var(--edge)}
 .pl-name{font-size:.88rem;color:var(--parch)}
 .pl-ctrl{display:flex;align-items:center}
 .pl-step{width:26px;height:28px;background:var(--ink);border:1px solid var(--edge2);color:var(--txt-dim);font-size:.95rem}
@@ -247,6 +297,12 @@ textarea.notes.big{min-height:60vh}
   aside.side.open{width:100%}
   .side-inner{width:100%}
   .controls{top:0;position:relative}
+  .fpanel{grid-template-columns:1fr;left:8px;right:8px;max-height:none;padding:12px 10px}
+  .sqgrid{grid-template-columns:auto auto 1fr;gap:4px 6px}
+  .sqgrid .hcell{display:none}
+  .sqgrid .sqset{grid-column:3}
+  .sqset{grid-template-columns:42px repeat(4,minmax(0,1fr));align-items:center}
+  .sqset::before{content:attr(data-sec);font-size:.76rem;color:var(--parch-dim)}
   .cards{grid-template-columns:1fr}
   .fgrid{grid-template-columns:1fr}
   .acct-row{grid-template-columns:1fr;}
@@ -288,7 +344,7 @@ textarea.notes.big{min-height:60vh}
         <button class="topbtn" id="btnMod" data-tip="Raise or lower one player's standing with every living Basgiath NPC (cadets and staff) at once">Basgiath Modifier</button>
         <button class="topbtn" id="btnAddNpc" data-tip="Add a new NPC">+ NPC</button>
         <button class="topbtn" id="btnAccounts" data-tip="Create accounts, see and reset passwords, delete accounts">Accounts</button>
-        <button class="topbtn" id="btnExport" data-tip="Download a JSON backup: NPCs, accounts, standings, notes, note history and the deletion archive">Export</button>
+        <button class="topbtn" id="btnExport" data-tip="Download a JSON backup: NPCs, accounts, standings, notes, note history, pacts and the deletion archive">Export</button>
       </span>
       <button class="topbtn" id="btnPassword" data-tip="Change your password">Password</button>
       <button class="topbtn" id="btnLogout">Log out</button>
@@ -302,12 +358,14 @@ textarea.notes.big{min-height:60vh}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
       <input id="fQ" type="search" placeholder="Search name, role, squad, signet…" aria-label="Search">
     </div>
-    <div class="ctl"><label for="fGroup">Group</label><select id="fGroup"></select></div>
+    <button class="topbtn" id="btnFilters" aria-expanded="false" aria-controls="fPanel">Squads &amp; Filters</button>
     <div class="ctl"><label for="fSort">Sort</label><select id="fSort">
       <option value="default">Roster</option><option value="name">Name</option>
       <option value="rep_hi">Standing ↓</option><option value="rep_lo">Standing ↑</option></select></div>
     <button class="chip" id="fDead" data-tip="Hide NPCs marked deceased">Hide deceased</button>
     <span class="count" id="count"></span>
+    <div class="viewbar" id="viewbar"></div>
+    <div class="fpanel" id="fPanel" hidden></div>
   </div>
       <main class="main" id="main"><div class="spinner"></div></main>
     </div>
@@ -324,8 +382,12 @@ const API="https://adqnhmmgrrptiljuvnwv.supabase.co/functions/v1/rep-api-g2";
 const PUB="sb_publishable_NaXgpmsqeHWBQale9Y1pDg_eQkDudOO";
 const TOKEN_KEY="g2_honor_token";
 let TOKEN=null,ME=null,PREVIEW=null,selectedId=null,pollTimer=null;
-const STATE={npcs:[],scores:{},settings:{},notes:{}};
-const F={q:"",group:"",sort:"default",hideDead:false};
+const STATE={npcs:[],scores:{},settings:{},notes:{},pacts:{},pactHolders:{}};
+// Filters. Lists hold the picked values; an empty list means "no filter". `secs` are section keys (see secKey).
+const newFilters=()=>({q:"",sort:"default",hideDead:false,secs:[],years:[],rarity:[],tiers:[],flags:[],signet:"",second:""});
+// Layout: section order, collapsed sections, and sections closed while no squads are picked.
+const newLayout=()=>({order:[],shut:[],closed:[]});
+let F=newFilters(),L=newLayout();
 const $=id=>document.getElementById(id);
 
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -371,9 +433,9 @@ $("loginForm").addEventListener("submit",async e=>{
 function logoutLocal(){
   TOKEN=null;ME=null;PREVIEW=null;lsSet(TOKEN_KEY,null);stopPolling();closeSide();
   // Wipe the previous user's data and view so the next person on this browser never sees it.
-  stateSeq++;STATE.npcs=[];STATE.scores={};STATE.notes={};STATE.settings={};MOD_QUEUE=[];
+  stateSeq++;STATE.npcs=[];STATE.scores={};STATE.notes={};STATE.settings={};STATE.pacts={};STATE.pactHolders={};MOD_QUEUE=[];
   $("main").innerHTML='<div class="spinner"></div>';$("sideInner").innerHTML="";
-  F.q="";$("fQ").value="";$("previewBanner").classList.remove("on");$("previewSel").value="";
+  F=newFilters();L=newLayout();toggleFilters(false);$("fQ").value="";$("previewBanner").classList.remove("on");$("previewSel").value="";
   $("app").style.display="none";$("loginScreen").style.display="flex";
   $("pwForm").style.display="none";$("loginForm").style.display="";
   loadCharacters();  // the name list may never have loaded if this session started from a saved login
@@ -384,6 +446,7 @@ async function enterApp(){
   $("loginScreen").style.display="none";$("app").style.display="block";
   $("whoami").innerHTML=`<b>${esc(ME.character_name)}</b>${ME.is_dm?'<span class="badge-dm">DM</span>':''}`;
   $("dmTools").style.display=ME.is_dm?"inline-flex":"none";
+  loadView();
   if(ME.is_dm)loadPreviewList();
   await refreshState();
 }
@@ -409,9 +472,9 @@ async function refreshState(){
   try{
     const r=PREVIEW?await api("preview_as_player",{target_account_id:PREVIEW.id}):await api("get_state");
     if(seq!==stateSeq)return;
-    STATE.npcs=r.npcs||[];STATE.scores=r.scores||{};STATE.notes=r.notes||{};if(r.settings)STATE.settings=r.settings;syncFYButton();
+    STATE.npcs=r.npcs||[];STATE.scores=r.scores||{};STATE.notes=r.notes||{};STATE.pacts=r.pacts||{};STATE.pactHolders=r.pact_holders||{};if(r.settings)STATE.settings=r.settings;syncFYButton();
     if(!PREVIEW)mergeLocalDrafts();
-    buildGroupFilter();render();
+    render();if(!$("fPanel").hidden)renderFilterPanel();
     if(selectedId)openSide(selectedId);
     if(!ME.is_dm)startPolling();
   }catch(e){if(seq===stateSeq)$("main").innerHTML=`<div class="empty">${esc(e.message)}</div>`;}
@@ -420,8 +483,9 @@ async function pollScores(){
   if(!TOKEN||ME.is_dm)return;
   try{
     const r=await api("poll_scores");const s=r.scores||{};
-    const changed=Object.keys({...s,...STATE.scores}).some(k=>s[k]!==STATE.scores[k]);
-    if(changed){STATE.scores=s;render();
+    const differs=(a,b)=>Object.keys({...a,...b}).some(k=>a[k]!==b[k]);
+    const pacts=r.pacts||{};
+    if(differs(s,STATE.scores)||differs(pacts,STATE.pacts)){STATE.scores=s;STATE.pacts=pacts;render();
       // Don't rebuild the side panel while the player is typing a note (it would move their cursor).
       const typing=document.activeElement&&document.activeElement.classList.contains("notes");
       if(selectedId&&!typing)openSide(selectedId);}
@@ -454,8 +518,8 @@ function repBar(v){
   const ticks=[-15,-8,-3,3,8,15].map(t=>`<div class="rep-tick" style="left:${(t+20)/40*100}%"></div>`).join("");
   return `<div class="rep-shell"><div class="rep-track">${ticks}<div class="rep-mid"></div><div class="rep-fill ${cls}" style="left:${left}%;width:${pct}%"></div></div><div class="rep-dot" style="left:${dot}%"></div></div>`;
 }
-function repBlock(v,extra=""){
-  return `<div class="rep"${extra}><div class="rep-top"><span class="rep-lbl">Standing</span><span class="rep-val" style="color:${repColor(v)}" data-tip="${STANDING_TIP}">${v>0?'+':''}${v} · ${repWord(v)}</span></div>${repBar(v)}<div class="rep-words"><span>−20</span><span>0</span><span>+20</span></div></div>`;
+function repBlock(v,off){   // off = deceased: last standing, shown greyed out
+  return `<div class="rep${off?" off":""}"><div class="rep-top"><span class="rep-lbl">Standing${off?" · Inactive":""}</span><span class="rep-val" style="color:${off?"var(--txt-dim)":repColor(v)}" data-tip="${STANDING_TIP}">${v>0?'+':''}${v} · ${repWord(v)}</span></div>${repBar(v)}<div class="rep-words"><span>−20</span><span>0</span><span>+20</span></div></div>`;
 }
 function ordinal(n){n=parseInt(n);if(isNaN(n))return null;const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
 function posText(n){
@@ -466,16 +530,55 @@ function posText(n){
   bits.push(ordinal(n.wing)+" Wing");
   return bits.join(" · ");
 }
-function buildGroupFilter(){
-  const groups=[...new Set(STATE.npcs.map(n=>n.grp||"Unaffiliated"))];
-  const sel=$("fGroup"),cur=sel.value;
-  sel.innerHTML='<option value="">All</option>'+groups.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join("");
-  if(groups.includes(cur))sel.value=cur;
+/* ---------- filters & layout ---------- */
+const RARITIES=["Elemental","Standard","Rare","Extraordinary","Top 7","Classified","Unknown"];
+const TIERS=["Devoted","Trusted","Friendly","Neutral","Wary","Hostile","Nemesis"];
+const ANY_SECOND="*";                                  // "has a second signet", whichever it is
+const hasSecond=n=>!!n.second_signet&&n.second_signet!=="Unknown";
+const grpOf=n=>n.grp||"Unaffiliated";
+const secKey=n=>grpOf(n)+"|"+(n.subgroup||"");
+const viewKey=()=>"g2_view:"+(ME?ME.character_name:"?");
+function saveView(){const {q,...f}=F;lsSet(viewKey(),JSON.stringify({f,l:L}));}
+function loadView(){
+  F=newFilters();L=newLayout();
+  try{
+    const v=JSON.parse(lsGet(viewKey())||"{}");
+    const take=(dst,src)=>{for(const k in dst)if(src&&k in src&&typeof src[k]===typeof dst[k]&&Array.isArray(src[k])===Array.isArray(dst[k]))dst[k]=src[k];};
+    take(F,v.f);take(L,v.l);
+  }catch(e){}
+  F.q="";$("fQ").value="";$("fSort").value=F.sort;$("fDead").classList.toggle("on",F.hideDead);
 }
+// Every section in roster order: groups by first appearance, then their sections.
+function allSections(){
+  const g=new Map();
+  STATE.npcs.slice().sort((a,b)=>(a.sort_order??1e9)-(b.sort_order??1e9)).forEach(n=>{
+    const k=grpOf(n);if(!g.has(k))g.set(k,new Map());
+    const m=g.get(k),key=secKey(n);
+    if(!m.has(key))m.set(key,{key,grp:k,sub:n.subgroup||"",wing:n.wing,section:n.section,squad:n.squad});
+  });
+  return [...g.values()].flatMap(m=>[...m.values()]);
+}
+// Roster order with the user's own arrangement applied. Sections added later slot in after their roster neighbour.
+function orderedSections(){
+  const all=allSections();if(!L.order.length)return all;
+  const by=new Map(all.map(x=>[x.key,x])),keys=L.order.filter(k=>by.has(k)),have=new Set(keys);
+  all.forEach((x,i)=>{if(have.has(x.key))return;const prev=i?keys.indexOf(all[i-1].key):-1;keys.splice(prev+1,0,x.key);have.add(x.key);});
+  return keys.map(k=>by.get(k));
+}
+const repMode=()=>F.sort==="rep_hi"||F.sort==="rep_lo"||F.tiers.length>0;
+const hasPact=id=>viewingAsDM()?!!(STATE.pactHolders[id]||[]).length:id in STATE.pacts;
 function filtered(){
   let list=STATE.npcs.slice();
-  if(F.group)list=list.filter(n=>(n.grp||"Unaffiliated")===F.group);
+  const secs=new Set(F.secs),closed=new Set(L.closed);
+  list=list.filter(n=>secs.size?secs.has(secKey(n)):!closed.has(secKey(n)));
   if(F.hideDead)list=list.filter(n=>!n.deceased);
+  if(F.years.length)list=list.filter(n=>F.years.includes(String(n.year??"").trim()));
+  if(F.tiers.length)list=list.filter(n=>F.tiers.includes(repWord(repOf(n.id))));
+  if(F.rarity.length)list=list.filter(n=>(n.tiers||[]).some(t=>F.rarity.includes(t)));   // either signet counts
+  if(F.signet)list=list.filter(n=>n.signet===F.signet);
+  if(F.second)list=list.filter(n=>F.second===ANY_SECOND?hasSecond(n):n.second_signet===F.second);
+  if(F.flags.includes("notes"))list=list.filter(n=>hasNote(n.id));
+  if(F.flags.includes("pact"))list=list.filter(n=>hasPact(n.id));
   if(F.q){const q=F.q.toLowerCase();list=list.filter(n=>[n.name,n.role,n.grp,n.subgroup,n.signet,n.second_signet,n.power,n.year&&("year "+n.year),STATE.notes[n.id]&&STATE.notes[n.id].body].some(v=>v&&String(v).toLowerCase().includes(q)));}
   if(F.sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
   else if(F.sort==="rep_hi")list.sort((a,b)=>repOf(b.id)-repOf(a.id)||a.sort_order-b.sort_order);
@@ -483,45 +586,177 @@ function filtered(){
   else list.sort((a,b)=>(a.sort_order??1e9)-(b.sort_order??1e9));
   return list;
 }
+function viewChanged(){saveView();render();if(!$("fPanel").hidden)renderFilterPanel();}
+function toggleIn(list,vals){   // all picked -> unpick them all, otherwise pick them all
+  const all=vals.every(v=>list.includes(v));
+  return all?list.filter(v=>!vals.includes(v)):[...new Set([...list,...vals])];
+}
+function pickSections(keys){F.secs=toggleIn(F.secs,keys);if(F.secs.length)L.closed=[];viewChanged();}
+function clearFilters(){const {sort}=F;F={...newFilters(),sort};L.closed=[];$("fQ").value="";$("fDead").classList.remove("on");viewChanged();}
+const shortSec=x=>{
+  if(!x.wing)return x.sub||x.grp;
+  return `W${x.wing} ${x.section||""}${x.squad?" "+x.squad:x.section==="Leadership"?"":" leaders"}`;
+};
+
+/* picker: a wing × section grid for squads, plain chips for everything else */
+function renderFilterPanel(){
+  const all=allSections(),on=k=>F.secs.includes(k),allOn=ks=>ks.length&&ks.every(on);
+  const sq=all.filter(x=>x.wing),rest=all.filter(x=>!x.wing);
+  const wings=[...new Set(sq.map(x=>x.wing))].sort((a,b)=>a-b);
+  const cols=[...new Set(sq.map(x=>x.section).filter(x=>x&&x!=="Leadership"))];
+  const keys=fn=>sq.filter(fn).map(x=>x.key);
+  const sets=[];                                         // data-s index -> section keys it toggles
+  const btn=(ks,label,cls,tip)=>`<button class="${cls}${allOn(ks)?" on":""}" data-s="${sets.push(ks)-1}" aria-pressed="${!!allOn(ks)}" data-tip="${esc(tip)}">${esc(label)}</button>`;
+  let grid="";
+  if(sq.length){
+    grid=`<div class="sqgrid"><span class="hcell"></span><span class="hcell"></span>${cols.map(c=>btn(keys(x=>x.section===c),c,"sq head hcell",`${c} Section in every wing`)).join("")}`+
+      wings.map(w=>{
+        const lead=keys(x=>x.wing===w&&x.section==="Leadership");
+        return btn(keys(x=>x.wing===w),"Wing "+w,"sq head",`Everyone in Wing ${w}`)+(lead.length?btn(lead,"Lead","sq",`Wing ${w} leadership`):"<span></span>")+
+          cols.map(c=>`<div class="sqset" data-sec="${esc(c)}">${sq.filter(x=>x.wing===w&&x.section===c).sort((a,b)=>(a.squad?parseInt(a.squad):99)-(b.squad?parseInt(b.squad):99))
+            .map(x=>btn([x.key],x.squad?String(parseInt(x.squad)||x.squad):"Lead","sq",x.squad?`Wing ${w} · ${c} Section · ${x.squad} Squad`:`Wing ${w} · ${c} Section leaders`)).join("")}</div>`).join("");
+      }).join("")+"</div>";
+  }
+  const groups=[...new Set(all.map(x=>x.grp))];
+  const chip=(cat,v,label)=>`<button class="chip f${F[cat].includes(v)?" on":""}" data-c="${cat}" data-v="${esc(v)}" aria-pressed="${F[cat].includes(v)}">${esc(label)}</button>`;
+  const years=[...new Set(STATE.npcs.map(n=>String(n.year??"").trim()).filter(Boolean))].sort();
+  const names=(list,cur)=>[...new Set([...list,cur].filter(v=>v&&v!==ANY_SECOND))].sort((a,b)=>a.localeCompare(b));
+  const signets=names(STATE.npcs.map(n=>n.signet),F.signet),seconds=names(STATE.npcs.filter(hasSecond).map(n=>n.second_signet),F.second);
+  const opts=(list,cur)=>list.map(x=>`<option${x===cur?" selected":""}>${esc(x)}</option>`).join("");
+  const rarities=RARITIES.filter(t=>F.rarity.includes(t)||STATE.npcs.some(n=>(n.tiers||[]).includes(t)));
+  $("fPanel").innerHTML=`<div>${grid?`<div class="fp-h">Squads</div>${grid}`:""}
+      <div class="fp-h">Groups</div><div class="fp-chips">${groups.map(g=>btn(all.filter(x=>x.grp===g).map(x=>x.key),g,"chip f",`Everyone in ${g}`)).join("")}</div>
+      ${rest.some(x=>x.sub)?`<div class="fp-h">Other sections</div><div class="fp-chips">${rest.filter(x=>x.sub).map(x=>btn([x.key],x.sub,"chip f",x.grp)).join("")}</div>`:""}</div>
+    <div><div class="fp-h">Year</div><div class="fp-chips">${years.map(y=>chip("years",y,"Year "+y)).join("")}</div>
+      ${viewingAsDM()?"":`<div class="fp-h">Standing</div><div class="fp-chips">${TIERS.map(t=>chip("tiers",t,t)).join("")}</div>`}
+      <div class="fp-h">Has</div><div class="fp-chips">${chip("flags","pact","Pact")}${chip("flags","notes",PREVIEW?"Notes":"My notes")}</div>
+      ${rarities.length?`<div class="fp-h">Signet rarity</div><div class="fp-chips">${rarities.map(t=>chip("rarity",t,t)).join("")}</div>`:""}
+      <div class="fp-h"><label for="fSignet">Signet</label></div><select id="fSignet"><option value="">Any</option>${opts(signets,F.signet)}</select>
+      <div class="fp-h"><label for="fSecond">Second signet</label></div><select id="fSecond"><option value="">Any or none</option><option value="${ANY_SECOND}"${F.second===ANY_SECOND?" selected":""}>Has a second signet</option>${opts(seconds,F.second)}</select></div>
+    <div class="fp-foot"><button class="mini-btn" id="fpClear">Clear all</button><button class="mini-btn go" id="fpDone">Done</button></div>`;
+  $("fPanel").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const i=b.dataset.s;pickSections(sets[+i]);refocus(`[data-s="${i}"]`);});
+  $("fPanel").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const {c,v}=b.dataset;F[c]=toggleIn(F[c],[v]);viewChanged();refocus(`[data-c="${c}"][data-v="${v}"]`);});
+  $("fSignet").onchange=e=>{F.signet=e.target.value;viewChanged();refocus("#fSignet");};
+  $("fSecond").onchange=e=>{F.second=e.target.value;viewChanged();refocus("#fSecond");};
+  $("fpClear").onclick=clearFilters;$("fpDone").onclick=()=>toggleFilters(false);
+}
+function refocus(sel){const el=$("fPanel").querySelector(sel);if(el)el.focus({preventScroll:true});}
+function toggleFilters(open){
+  $("fPanel").hidden=!open;$("btnFilters").classList.toggle("on",open);$("btnFilters").setAttribute("aria-expanded",open);
+  if(open)renderFilterPanel();
+}
+$("btnFilters").onclick=()=>toggleFilters($("fPanel").hidden);
+// composedPath: the panel redraws itself on every click, so the clicked button may already be gone from the page.
+document.addEventListener("click",e=>{if($("fPanel").hidden)return;const p=e.composedPath();if(!p.includes($("fPanel"))&&!p.includes($("btnFilters")))toggleFilters(false);});
+
+/* active filters as removable pills, plus layout actions */
+function renderViewbar(shown){
+  const pills=[],add=(label,fn)=>pills.push([label,fn]);
+  // Whole wings / groups collapse into one pill instead of listing every squad.
+  let left=new Set(F.secs);const all=allSections();
+  const fold=(label,ks)=>{if(ks.length>1&&ks.every(k=>left.has(k))){ks.forEach(k=>left.delete(k));add(label,()=>{F.secs=F.secs.filter(k=>!ks.includes(k));});}};
+  [...new Set(all.map(x=>x.grp))].forEach(g=>fold(g,all.filter(x=>x.grp===g).map(x=>x.key)));
+  [...new Set(all.map(x=>x.wing).filter(Boolean))].forEach(w=>fold("Wing "+w,all.filter(x=>x.wing===w).map(x=>x.key)));
+  all.filter(x=>left.has(x.key)).forEach(x=>add(shortSec(x),()=>{F.secs=F.secs.filter(k=>k!==x.key);}));
+  F.years.forEach(y=>add("Year "+y,()=>{F.years=F.years.filter(v=>v!==y);}));
+  F.rarity.forEach(t=>add(t+" signet",()=>{F.rarity=F.rarity.filter(v=>v!==t);}));
+  F.tiers.forEach(t=>add(t,()=>{F.tiers=F.tiers.filter(v=>v!==t);}));
+  F.flags.forEach(f=>add(f==="pact"?"Has pact":"Has notes",()=>{F.flags=F.flags.filter(v=>v!==f);}));
+  if(F.signet)add("Signet: "+F.signet,()=>{F.signet="";});
+  if(F.second)add(F.second===ANY_SECOND?"Has second signet":"2nd signet: "+F.second,()=>{F.second="";});
+  if(!F.secs.length&&L.closed.length)add(`${L.closed.length} closed section${L.closed.length>1?"s":""}`,()=>{L.closed=[];});
+  const anyOpen=shown.some(k=>!L.shut.includes(k)),custom=L.order.length||L.shut.length;
+  const bar=$("viewbar");
+  bar.innerHTML=pills.map((p,i)=>`<button class="pill" data-p="${i}" aria-label="Remove filter ${esc(p[0])}">${esc(p[0])}<i>×</i></button>`).join("")+
+    (pills.length?'<button class="lnk" id="vbClear">Clear all</button>':"")+
+    (shown.length>1?`<button class="lnk" id="vbFold">${anyOpen?"Collapse all":"Expand all"}</button>`:"")+
+    (custom&&shown.length?'<button class="lnk" id="vbReset" data-tip="Back to roster order with every section open">Reset layout</button>':"");
+  bar.style.display=bar.innerHTML?"":"none";
+  bar.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{pills[+b.dataset.p][1]();viewChanged();});
+  if($("vbClear"))$("vbClear").onclick=clearFilters;
+  if($("vbFold"))$("vbFold").onclick=()=>{L.shut=anyOpen?[...new Set([...L.shut,...shown])]:L.shut.filter(k=>!shown.includes(k));viewChanged();};
+  if($("vbReset"))$("vbReset").onclick=()=>{L.order=[];L.shut=[];viewChanged();};
+}
+/* move section `key` directly before/after `ref`, keeping everything else (including sections not on screen) in place */
+function moveSection(key,ref,after){
+  if(key===ref)return;
+  const keys=orderedSections().map(x=>x.key).filter(k=>k!==key);
+  keys.splice(keys.indexOf(ref)+(after?1:0),0,key);
+  L.order=keys;viewChanged();
+}
+function wireSections(){
+  const main=$("main"),els=[...main.querySelectorAll(".subgrp[data-k]")],keys=els.map(e=>e.dataset.k);let drag=null;
+  const focusBtn=(k,sel)=>{const el=[...main.querySelectorAll(".subgrp[data-k]")].find(e=>e.dataset.k===k);if(el){el.querySelector(sel).focus({preventScroll:true});el.scrollIntoView({block:"nearest"});}};
+  const clearOver=()=>els.forEach(e=>e.classList.remove("over-a","over-b"));
+  els.forEach((el,i)=>{
+    const k=keys[i];
+    el.querySelector(".sec-t").onclick=()=>{L.shut=toggleIn(L.shut,[k]);viewChanged();focusBtn(k,".sec-t");};
+    el.querySelector(".up").onclick=()=>{moveSection(k,keys[i-1],false);focusBtn(k,".up");};
+    el.querySelector(".down").onclick=()=>{moveSection(k,keys[i+1],true);focusBtn(k,".down");};
+    el.querySelector(".shutx").onclick=()=>{if(F.secs.length)F.secs=F.secs.filter(x=>x!==k);else L.closed=[...L.closed,k];viewChanged();};
+    const grip=el.querySelector(".grip");
+    grip.addEventListener("dragstart",e=>{
+      drag=k;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",el.querySelector(".sec-t").textContent.trim());
+      e.dataTransfer.setDragImage(el.querySelector(".sec-h"),10,10);
+      const y=el.getBoundingClientRect().top;
+      // Fold the cards away while dragging so sections are close together; keep the dragged one under the pointer.
+      setTimeout(()=>{if(!drag)return;el.classList.add("drag");main.classList.add("dragging");window.scrollBy(0,el.getBoundingClientRect().top-y);},0);
+    });
+    grip.addEventListener("dragend",()=>{drag=null;clearOver();el.classList.remove("drag");main.classList.remove("dragging");el.scrollIntoView({block:"nearest"});});
+    const below=e=>{const b=el.getBoundingClientRect();return e.clientY>b.top+b.height/2;};
+    el.addEventListener("dragover",e=>{if(!drag)return;e.preventDefault();clearOver();if(drag!==k)el.classList.add(below(e)?"over-b":"over-a");});
+    el.addEventListener("drop",e=>{if(!drag)return;e.preventDefault();const d=drag,aft=below(e);drag=null;main.classList.remove("dragging");moveSection(d,k,aft);focusBtn(d,".grip");});
+  });
+}
 
 /* ---------- render ---------- */
 function hasNote(id){const x=STATE.notes[id];return !!(x&&x.body&&x.body.trim());}
+function pactBadge(id){
+  if(!hasPact(id))return"";
+  const tip=viewingAsDM()?"Pact with "+STATE.pactHolders[id].map(a=>PLAYER_NAMES[a]||"?").join(", "):PREVIEW?"This player has a pact with this NPC":"You have a pact with this NPC";
+  return `<span class="pactb" data-tip="${esc(tip)}">Pact</span>`;
+}
 function cardHTML(n,showPos){
   const v=repOf(n.id),pos=showPos?posText(n):"";
-  const accent=v>0?"var(--pos)":v<0?"var(--blood-bright)":"transparent";
+  const accent=n.deceased?"var(--edge2)":v>0?"var(--pos)":v<0?"var(--blood-bright)":"transparent";
   return `<div class="card ${n.deceased?'dead':''} ${n.id===selectedId?'sel':''}" data-id="${n.id}" role="button" tabindex="0" style="--accent:${accent}">
-    <div class="card-head"><div class="nm">${esc(n.name)}</div><span class="badges">${viewingAsDM()&&n.public_note?'<span class="dmn" data-tip="Has a note from the DM (players can see it)">DM note</span>':''}${hasNote(n.id)?`<span class="mynote" data-tip="${PREVIEW?"This player has notes on this NPC":"You have notes on this NPC"}">✎ Notes</span>`:''}</span></div>${roleHTML(n,"role")}
+    <div class="card-head"><div class="nm">${esc(n.name)}</div><span class="badges">${pactBadge(n.id)}${viewingAsDM()&&n.public_note?'<span class="dmn" data-tip="Has a note from the DM (players can see it)">DM note</span>':''}${hasNote(n.id)?`<span class="mynote" data-tip="${PREVIEW?"This player has notes on this NPC":"You have notes on this NPC"}">✎ Notes</span>`:''}</span></div>${roleHTML(n,"role")}
     ${pos?`<div class="pos">${esc(pos)}</div>`:''}
-    ${repBlock(v)}</div>`;
+    ${repBlock(v,n.deceased)}</div>`;
 }
+const flatSection=(title,list,cls="")=>`<section class="grp ${cls}"><div class="grp-head"><h2>${esc(title)}</h2><div class="rule"></div><span class="gcount">${list.length}</span></div><div class="cards">${list.map(n=>cardHTML(n,true)).join("")}</div></section>`;
 function render(){
   const list=filtered(),main=$("main");
   $("count").textContent=`${list.length} of ${STATE.npcs.length} NPCs`;
-  if(!list.length){main.innerHTML=`<div class="empty">No NPCs match your search.</div>`;return;}
+  if(!list.length){renderViewbar([]);main.innerHTML=`<div class="empty">No NPCs match these filters.</div>`;return;}
+  // Sorting or filtering by standing: the dead go in their own section at the very bottom.
+  const split=repMode(),dead=split?list.filter(n=>n.deceased):[],live=split?list.filter(n=>!n.deceased):list;
+  let html="",shown=[];
   if(F.sort!=="default"){
     const label={name:"Name (A–Z)",rep_hi:"Standing (high → low)",rep_lo:"Standing (low → high)"}[F.sort];
-    main.innerHTML=`<section class="grp"><div class="grp-head"><h2>${esc(label)}</h2><div class="rule"></div><span class="gcount">${list.length}</span></div><div class="cards">${list.map(n=>cardHTML(n,true)).join("")}</div></section>`;
+    if(live.length)html=flatSection(label,live);
   }else{
-    const groups=[],gmap={};
-    for(const n of list){
-      const g=n.grp||"Unaffiliated";
-      if(!gmap[g]){gmap[g]={name:g,subs:{},order:[]};groups.push(gmap[g]);}
-      const sg=n.subgroup||"";
-      if(!gmap[g].subs[sg]){gmap[g].subs[sg]=[];gmap[g].order.push(sg);}
-      gmap[g].subs[sg].push(n);
-    }
-    main.innerHTML=groups.map(g=>{
-      const total=g.order.reduce((s,k)=>s+g.subs[k].length,0);
-      return `<section class="grp"><div class="grp-head"><h2>${esc(g.name)}</h2><div class="rule"></div><span class="gcount">${total}</span></div>`+
-        g.order.map(sg=>`<div class="subgrp">${sg?`<div class="subgrp-head"><span>${esc(sg)}</span><span class="sc">${g.subs[sg].length}</span></div>`:''}<div class="cards">${g.subs[sg].map(n=>cardHTML(n,false)).join("")}</div></div>`).join("")+`</section>`;
-    }).join("");
+    const by={};live.forEach(n=>{(by[secKey(n)]??=[]).push(n);});
+    const secs=orderedSections().filter(x=>by[x.key]);shown=secs.map(x=>x.key);
+    // Neighbouring sections of the same group share one heading.
+    const runs=[];secs.forEach(x=>{const last=runs[runs.length-1];if(last&&last.grp===x.grp)last.secs.push(x);else runs.push({grp:x.grp,secs:[x]});});
+    html=runs.map(g=>`<section class="grp"><div class="grp-head"><h2>${esc(g.grp)}</h2><div class="rule"></div><span class="gcount">${g.secs.reduce((t,x)=>t+by[x.key].length,0)}</span></div>`+
+      g.secs.map(x=>{
+        const i=shown.indexOf(x.key),shut=L.shut.includes(x.key)&&!F.q,name=x.sub||"General";   // searching opens collapsed sections
+        return `<div class="subgrp${shut?" shut":""}" data-k="${esc(x.key)}"><div class="sec-h">
+          <button class="sec-b grip" draggable="true" tabindex="-1" aria-hidden="true" data-tip="Drag to move this section">⋮⋮</button>
+          <button class="sec-t" aria-expanded="${!shut}"><span class="car">▾</span><span>${esc(name)}</span><span class="sc">${by[x.key].length}</span></button>
+          <button class="sec-b up" aria-label="Move ${esc(name)} up" ${i?"":"disabled"}>▲</button><button class="sec-b down" aria-label="Move ${esc(name)} down" ${i<shown.length-1?"":"disabled"}>▼</button>
+          <button class="sec-b shutx" aria-label="Close ${esc(name)}" data-tip="Take this section off the screen" ${F.secs.length===1?"disabled":""}>×</button></div>
+          <div class="cards">${by[x.key].map(n=>cardHTML(n,false)).join("")}</div></div>`;}).join("")+`</section>`).join("");
   }
+  if(dead.length)html+=flatSection("Deceased",dead,"dead-grp");
+  main.innerHTML=html;renderViewbar(shown);wireSections();
   main.querySelectorAll(".card").forEach(c=>{c.addEventListener("click",()=>openSide(c.dataset.id));c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSide(c.dataset.id);}});});
 }
 $("fQ").addEventListener("input",e=>{F.q=e.target.value.trim();render();});
-$("fGroup").addEventListener("change",e=>{F.group=e.target.value;render();});
-$("fSort").addEventListener("change",e=>{F.sort=e.target.value;render();});
-$("fDead").addEventListener("click",e=>{F.hideDead=!F.hideDead;e.target.classList.toggle("on",F.hideDead);render();});
+$("fSort").addEventListener("change",e=>{F.sort=e.target.value;viewChanged();});
+$("fDead").addEventListener("click",e=>{F.hideDead=!F.hideDead;e.target.classList.toggle("on",F.hideDead);viewChanged();});
 
 /* ---------- side panel ---------- */
 function openSide(id){
@@ -539,10 +774,11 @@ function openSide(id){
   rows.push(["Status",n.deceased?"Deceased":"Active"]);
   let html=`<button class="side-close" id="sideClose" aria-label="Close">×</button>
     <div class="side-name">${esc(n.name)}</div>${roleHTML(n,"side-role")}
-    <div style="max-width:270px;margin:14px auto 0">${repBlock(v)}</div>
+    <div style="max-width:270px;margin:14px auto 0">${repBlock(v,n.deceased)}</div>
     <div class="side-sep"></div>
     ${rows.map(r=>`<div class="detail-row"><span class="k">${esc(r[0])}</span><span class="v ${r[1]==="CLASSIFIED"?'classified':r[1]==="Unknown"?'unknown':''}" ${r[1]==="CLASSIFIED"?'data-tip="This signet is classified"':r[1]==="Unknown"?'data-tip="Not known"':r[0]==="Year"?`data-tip="Year ${esc(r[1])} cadet"`:''}>${esc(r[1])}</span></div>`).join("")}${fyNote}
-    ${n.public_note?`<div class="pubnote"><div class="pubnote-h">Note from the DM</div><div class="pubnote-body">${esc(n.public_note)}</div></div>`:''}`;
+    ${n.public_note?`<div class="pubnote"><div class="pubnote-h">Note from the DM</div><div class="pubnote-body">${esc(n.public_note)}</div></div>`:''}
+    ${!viewingAsDM()&&hasPact(n.id)?`<div class="pactnote"><div class="pubnote-h">Pact Active</div>${STATE.pacts[n.id]?`<div class="pubnote-body">${esc(STATE.pacts[n.id])}</div>`:""}</div>`:''}`;
   if(viewingAsDM())html+=dmBoxHTML(n)+`<div class="notes-h"><span>Your Private Notes</span></div>${noteEditorHTML("s",false,false)}`;
   else html+=`<div class="notes-h"><span>${PREVIEW?esc(PREVIEW.name)+"'s Notes":"Your Private Notes"}</span></div>${noteEditorHTML("s",!!PREVIEW,false)}`;
   $("sideInner").innerHTML=html;
@@ -552,7 +788,7 @@ function openSide(id){
   wireNoteEditor(n,"s",!!PREVIEW);
 }
 function closeSide(){$("side").classList.remove("open");selectedId=null;document.querySelectorAll(".card.sel").forEach(c=>c.classList.remove("sel"));}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("modalBg").classList.contains("open"))closeModal();else closeSide();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("modalBg").classList.contains("open"))closeModal();else if(!$("fPanel").hidden){toggleFilters(false);$("btnFilters").focus();}else closeSide();}});
 
 /* ---------- play groups ---------- */
 // Players sorted into their play groups (named groups A–Z, then players with no group), names A–Z inside each.
@@ -575,7 +811,7 @@ function dmBoxHTML(n){
     </div>
     ${isFirstYear(n)?`<label class="fy-toggle"><input type="checkbox" id="dmReveal" ${n.signet_revealed?"checked":""}> Reveal this first year's signets${STATE.settings.reveal_first_year_signets?" (all first years are revealed right now)":""}</label>`:""}
     <div class="dm-actions" style="margin-top:8px">
-      <button class="mini-btn danger" id="dmDelete" data-tip="Delete this NPC. Its details, standings and player notes are kept in the deletion archive.">Delete</button>
+      <button class="mini-btn danger" id="dmDelete" data-tip="Delete this NPC. Its details, standings, player notes and pacts are kept in the deletion archive.">Delete</button>
     </div></div>`;
 }
 async function wireDmBox(n){
@@ -590,21 +826,24 @@ async function wireDmBox(n){
     try{await api("upsert_npc",{npc:{id:n.id,deceased:!n.deceased}});n.deceased=!n.deceased;n.status=n.deceased?"Deceased":"Active";render();openSide(n.id);}
     catch(e){toast(e.message);}
   };
-  $("dmDelete").onclick=()=>confirmModal(`Delete ${n.name}?`,"This removes the NPC from the site. Its details, every player's standing with it and every player's notes on it are kept in the deletion archive (included in Export).","Delete",async()=>{
-    await api("delete_npc",{npc_id:n.id});STATE.npcs=STATE.npcs.filter(x=>x.id!==n.id);closeSide();buildGroupFilter();render();toast("Deleted");
+  $("dmDelete").onclick=()=>confirmModal(`Delete ${n.name}?`,"This removes the NPC from the site. Its details, every player's standing, notes and pact with it are kept in the deletion archive (included in Export).","Delete",async()=>{
+    await api("delete_npc",{npc_id:n.id});STATE.npcs=STATE.npcs.filter(x=>x.id!==n.id);closeSide();render();toast("Deleted");
   });
   const box=$("dmPlayers");
   let r;try{r=await api("dm_scores_for_npc",{npc_id:n.id});}catch(e){box.textContent=e.message;return;}
   if(selectedId!==n.id)return;
   if(!(r.players||[]).length){box.innerHTML='<div class="empty" style="padding:10px">No player accounts yet.</div>';return;}
-  if(r.deceased){box.innerHTML='<div class="fy-note" style="margin:0">Deceased: every player\'s standing is fixed at 0. Their earlier standings are kept and come back if you mark them alive.</div>';return;}
-  const rowHTML=p=>{const v=r.scores[p.id]??0;return `<div class="pl-row" data-pid="${p.id}">
-    <span class="pl-name">${esc(p.character_name)}</span>
-    <span class="pl-ctrl"><button class="pl-step" data-d="-1" aria-label="Decrease" data-tip="−1">−</button><input class="pl-val" value="${v}" inputmode="numeric" aria-label="Standing for ${esc(p.character_name)}" data-tip="Type a value from −20 to +20, then press Enter"><button class="pl-step" data-d="1" aria-label="Increase" data-tip="+1">+</button></span></div>`;};
+  const dead=r.deceased,pacts=r.pacts||{};
+  const rowHTML=p=>{const v=r.scores[p.id]??0,pk=pacts[p.id]||{active:false,body:""};return `<div class="pl-row" data-pid="${p.id}">
+    <span class="pl-id"><span class="pl-name">${esc(p.character_name)}</span><label class="pact-chk${pk.active?" on":""}" data-tip="Only you and ${esc(p.character_name)} can see this pact"><input type="checkbox" ${pk.active?"checked":""}>Pact Active</label></span>
+    ${dead?`<span class="pl-fixed">${v>0?"+":""}${v}</span>`:`<span class="pl-ctrl"><button class="pl-step" data-d="-1" aria-label="Decrease" data-tip="−1">−</button><input class="pl-val" value="${v}" inputmode="numeric" aria-label="Standing for ${esc(p.character_name)}" data-tip="Type a value from −20 to +20, then press Enter"><button class="pl-step" data-d="1" aria-label="Increase" data-tip="+1">+</button></span>`}
+    <textarea class="pact-in" maxlength="5000" placeholder="Contents of the pact" aria-label="Pact contents for ${esc(p.character_name)}" ${pk.active?"":"hidden"}>${esc(pk.body)}</textarea></div>`;};
   const groups=groupPlayers(r.players);
   box.innerHTML=groups.map(([g,ps],gi)=>`<div class="pl-group" data-gi="${gi}">
-    <div class="pl-ghead"><span>${esc(g)}</span><span class="pl-gbtns"><button class="mini-btn" data-gd="-1" data-tip="−1 for everyone in ${esc(g)}">−1 all</button><button class="mini-btn" data-gd="1" data-tip="+1 for everyone in ${esc(g)}">+1 all</button></span></div>
-    ${ps.map(rowHTML).join("")}</div>`).join("");
+    <div class="pl-ghead"><span>${esc(g)}</span>${dead?"":`<span class="pl-gbtns"><button class="mini-btn" data-gd="-1" data-tip="−1 for everyone in ${esc(g)}">−1 all</button><button class="mini-btn" data-gd="1" data-tip="+1 for everyone in ${esc(g)}">+1 all</button></span>`}</div>
+    ${ps.map(rowHTML).join("")}</div>`).join("")+(dead?'<div class="fy-note">Deceased: standings are shown but locked. Mark them alive to change them.</div>':"");
+  box.querySelectorAll(".pl-row").forEach(row=>wirePact(n.id,row));
+  if(dead)return;
   const flushers={};          // pid -> function that saves a pending change right away
   box.querySelectorAll(".pl-row").forEach(row=>{
     const inp=row.querySelector(".pl-val"),pid=row.dataset.pid;let t=null,pendingV=null;
@@ -633,6 +872,30 @@ async function wireDmBox(n){
       btns.forEach(x=>x.disabled=false);
     });
   });
+}
+
+/* one player's pact with this NPC: ticking saves at once, text saves shortly after typing stops */
+const flagSaved=(id,t)=>{if(selectedId===id&&$("dmSaved"))$("dmSaved").textContent=t;};
+function wirePact(npcId,row){
+  const pid=row.dataset.pid,chk=row.querySelector(".pact-chk input"),ta=row.querySelector(".pact-in");
+  let t=null,chain=Promise.resolve();
+  const send=()=>{
+    clearTimeout(t);t=null;const active=chk.checked,body=ta.value;flagSaved(npcId,"saving…");
+    chain=chain.then(async()=>{                              // one at a time, so an older save can't land last
+      try{
+        await api("set_pact",{target_account_id:pid,npc_id:npcId,active,body});
+        const had=(STATE.pactHolders[npcId]||[]).includes(pid);
+        if(!PREVIEW&&ME&&had!==active){
+          STATE.pactHolders[npcId]=(STATE.pactHolders[npcId]||[]).filter(x=>x!==pid).concat(active?[pid]:[]);
+          render();
+        }
+        flagSaved(npcId,"saved ✓");
+      }catch(e){flagSaved(npcId,"pact not saved: "+e.message);toast("Pact not saved: "+e.message);}
+    });
+  };
+  chk.onchange=()=>{ta.hidden=!chk.checked;chk.parentElement.classList.toggle("on",chk.checked);send();if(chk.checked)ta.focus();};
+  ta.addEventListener("input",()=>{flagSaved(npcId,"saving…");clearTimeout(t);t=setTimeout(send,700);});
+  ta.addEventListener("blur",()=>{if(t)send();});
 }
 
 /* ---------- modals ---------- */
@@ -736,8 +999,11 @@ async function loadAcctList(){
 $("btnAccounts").onclick=openAccounts;
 
 /* preview as player */
+var PLAYER_NAMES={};   // account id -> name (DM only)
 async function loadPreviewList(){
   try{const r=await api("list_accounts");
+    PLAYER_NAMES=Object.fromEntries(r.accounts.map(a=>[a.id,a.character_name]));
+    if(viewingAsDM()&&Object.keys(STATE.pactHolders).length)render();
     $("previewSel").innerHTML='<option value="">Preview as…</option>'+groupPlayers(r.accounts.filter(a=>!a.is_dm))
       .map(([g,ps])=>`<optgroup label="${esc(g)}">${ps.map(a=>`<option value="${a.id}">${esc(a.character_name)}</option>`).join("")}</optgroup>`).join("");
   }catch(e){}
@@ -1091,13 +1357,14 @@ async function openPlayerNotes(n){
     x=Math.max(6,Math.min(x,window.innerWidth-t.width-6));
     tip.style.left=x+"px";tip.style.top=y+"px";
   };
-  const show=el=>{cur=el;tip.textContent=el.dataset.tip;tip.classList.add("show");place(el);};
+  const show=el=>{if($("main").classList.contains("dragging"))return;cur=el;tip.textContent=el.dataset.tip;tip.classList.add("show");place(el);};
   const hide=()=>{cur=null;tip.classList.remove("show");};
   document.addEventListener("mouseover",e=>{const el=e.target.closest("[data-tip]");if(el&&el!==cur)show(el);else if(!el&&cur)hide();});
   document.addEventListener("focusin",e=>{const el=e.target.closest("[data-tip]");if(el)show(el);});
   document.addEventListener("focusout",hide);
   window.addEventListener("scroll",hide,true);
   document.addEventListener("click",hide);
+  document.addEventListener("dragstart",hide);
 })();
 
 boot();
